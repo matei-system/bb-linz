@@ -1,0 +1,1283 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BB Beauty Salon Linz | Haare · Nägel · Make-up</title>
+<meta name="description" content="Professioneller Beauty Salon in Linz. Haare, Nägel, Make-up — trendige Techniken, exklusive Behandlungen. Jetzt Termin buchen: +43 677 61971365">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --black:     #0A0A0A;
+  --deep:      #111111;
+  --charcoal:  #1C1C1C;
+  --gold:      #C4956A;
+  --gold-lt:   #D4AA82;
+  --gold-glow: rgba(196,149,106,0.15);
+  --rose:      #F0DDD8;
+  --rose-dk:   #D4B5AE;
+  --cream:     #FAF7F4;
+  --muted:     #8A8076;
+  --white:     #FFFFFF;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--black);
+  color: var(--cream);
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 300;
+  overflow-x: hidden;
+  line-height: 1.7;
+}
+
+/* ── CURSOR GLOW ── */
+.cursor-glow {
+  position: fixed;
+  width: 300px; height: 300px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(196,149,106,0.06) 0%, transparent 70%);
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  z-index: 0;
+  transition: opacity 0.3s;
+}
+
+/* ── NAV ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 500;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 1.5rem 5vw;
+  transition: background 0.5s, border-bottom 0.5s;
+}
+nav.scrolled {
+  background: rgba(10,10,10,0.96);
+  border-bottom: 1px solid rgba(196,149,106,0.12);
+}
+.nav-logo {
+  text-decoration: none;
+  display: flex; flex-direction: column; line-height: 1;
+}
+.nav-logo-bb {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.6rem;
+  font-weight: 600;
+  color: var(--gold);
+  letter-spacing: 0.08em;
+  line-height: 1;
+}
+.nav-logo-sub {
+  font-size: 0.55rem;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-top: 2px;
+}
+.nav-links { display: flex; align-items: center; gap: 2.8rem; list-style: none; }
+.nav-links a {
+  font-size: 0.78rem;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  color: rgba(250,247,244,0.55);
+  text-decoration: none;
+  transition: color 0.3s;
+}
+.nav-links a:hover { color: var(--cream); }
+.nav-book {
+  border: 1px solid rgba(196,149,106,0.4) !important;
+  color: var(--gold) !important;
+  padding: 0.5rem 1.4rem;
+  border-radius: 2px;
+  font-size: 0.72rem !important;
+  letter-spacing: 0.15em !important;
+  transition: background 0.3s, border-color 0.3s !important;
+}
+.nav-book:hover {
+  background: rgba(196,149,106,0.1) !important;
+  border-color: var(--gold) !important;
+  color: var(--gold-lt) !important;
+}
+.nav-hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+.nav-hamburger span { display: block; width: 22px; height: 1px; background: var(--gold); transition: 0.3s; }
+
+/* ── HERO ── */
+.hero {
+  min-height: 100vh;
+  display: flex; flex-direction: column; justify-content: center;
+  padding: 9rem 5vw 5rem;
+  position: relative;
+  overflow: hidden;
+  background: var(--black);
+}
+
+/* Background: large украинское слово */
+.hero-kraса {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(12rem, 28vw, 22rem);
+  font-style: italic;
+  font-weight: 300;
+  color: rgba(196,149,106,0.04);
+  white-space: nowrap;
+  pointer-events: none;
+  letter-spacing: -0.02em;
+  animation: kraсаFloat 6s ease-in-out infinite;
+}
+@keyframes kraсаFloat {
+  0%, 100% { transform: translate(-50%, -50%) translateY(0); }
+  50%       { transform: translate(-50%, -50%) translateY(-12px); }
+}
+
+/* Grain texture overlay */
+.hero-grain {
+  position: absolute; inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+/* Gold lines */
+.hero-lines {
+  position: absolute; inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.hero-line {
+  position: absolute;
+  background: linear-gradient(to bottom, transparent, rgba(196,149,106,0.15), transparent);
+  width: 1px;
+  top: 0; bottom: 0;
+  animation: lineFade 4s ease-in-out infinite;
+}
+@keyframes lineFade {
+  0%, 100% { opacity: 0.3; }
+  50%       { opacity: 0.8; }
+}
+
+.hero-content {
+  position: relative; z-index: 2;
+  max-width: 800px;
+}
+
+.hero-eyebrow {
+  display: flex; align-items: center; gap: 1rem;
+  margin-bottom: 2rem;
+  opacity: 0;
+  animation: heroUp 0.9s ease forwards 0.3s;
+}
+.hero-eyebrow-line {
+  width: 40px; height: 1px;
+  background: var(--gold);
+  opacity: 0.6;
+}
+.hero-eyebrow span {
+  font-size: 0.65rem;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.hero-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(4rem, 10vw, 9rem);
+  font-weight: 300;
+  line-height: 0.92;
+  letter-spacing: -0.02em;
+  color: var(--white);
+  margin-bottom: 2rem;
+  opacity: 0;
+  animation: heroUp 1s ease forwards 0.5s;
+}
+.hero-title em {
+  font-style: italic;
+  color: var(--gold);
+  display: block;
+}
+
+.hero-desc {
+  font-size: 1rem;
+  color: rgba(250,247,244,0.5);
+  max-width: 480px;
+  line-height: 1.85;
+  margin-bottom: 3rem;
+  font-weight: 300;
+  opacity: 0;
+  animation: heroUp 1s ease forwards 0.7s;
+}
+
+.hero-actions {
+  display: flex; gap: 1.2rem; flex-wrap: wrap;
+  opacity: 0;
+  animation: heroUp 1s ease forwards 0.9s;
+}
+.btn-gold {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  padding: 1rem 2.2rem;
+  background: var(--gold);
+  color: var(--black);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-decoration: none;
+  transition: background 0.3s, transform 0.2s, box-shadow 0.3s;
+}
+.btn-gold:hover {
+  background: var(--gold-lt);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(196,149,106,0.3);
+}
+.btn-outline-gold {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  padding: 1rem 2.2rem;
+  border: 1px solid rgba(196,149,106,0.35);
+  color: var(--gold);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  text-decoration: none;
+  transition: background 0.3s, border-color 0.3s;
+}
+.btn-outline-gold:hover {
+  background: rgba(196,149,106,0.08);
+  border-color: var(--gold);
+}
+
+/* Scissors animation */
+.hero-scissors {
+  position: absolute;
+  right: 5vw; top: 50%;
+  transform: translateY(-50%);
+  z-index: 3;
+  opacity: 0;
+  animation: heroUp 1.2s ease forwards 1.1s, scissorFloat 4s ease-in-out 2.5s infinite;
+}
+@keyframes scissorFloat {
+  0%, 100% { transform: translateY(-50%) rotate(-5deg); }
+  50%       { transform: translateY(calc(-50% - 15px)) rotate(5deg); }
+}
+.hero-scissors svg { width: 180px; filter: drop-shadow(0 0 40px rgba(196,149,106,0.3)); }
+
+/* Scroll indicator */
+.hero-scroll {
+  position: absolute; bottom: 2.5rem; left: 5vw;
+  display: flex; align-items: center; gap: 1rem;
+  opacity: 0;
+  animation: heroUp 1s ease forwards 1.3s;
+}
+.hero-scroll-line {
+  width: 40px; height: 1px;
+  background: linear-gradient(to right, var(--gold), transparent);
+  animation: scrollExpand 2s ease-in-out infinite;
+}
+@keyframes scrollExpand {
+  0%, 100% { width: 30px; opacity: 0.4; }
+  50%       { width: 60px; opacity: 0.9; }
+}
+.hero-scroll span {
+  font-size: 0.6rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* Floating pills */
+.hero-pills {
+  position: absolute;
+  right: 5vw; bottom: 4rem;
+  display: flex; flex-direction: column; gap: 0.6rem;
+  z-index: 3;
+  opacity: 0;
+  animation: heroUp 1s ease forwards 1.4s;
+}
+.hero-pill {
+  display: flex; align-items: center; gap: 0.6rem;
+  background: rgba(196,149,106,0.08);
+  border: 1px solid rgba(196,149,106,0.15);
+  padding: 0.5rem 1rem;
+  font-size: 0.72rem;
+  color: rgba(250,247,244,0.6);
+  letter-spacing: 0.08em;
+}
+.hero-pill-dot {
+  width: 5px; height: 5px;
+  border-radius: 50%;
+  background: var(--gold);
+  flex-shrink: 0;
+}
+
+@keyframes heroUp {
+  from { opacity: 0; transform: translateY(28px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── TICKER ── */
+.ticker {
+  background: var(--gold);
+  padding: 0.9rem 0;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.ticker-track {
+  display: inline-flex;
+  animation: ticker 20s linear infinite;
+}
+.ticker-track span {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1rem;
+  font-style: italic;
+  color: var(--black);
+  padding: 0 2.5rem;
+  letter-spacing: 0.05em;
+  font-weight: 500;
+}
+.ticker-track .sep {
+  color: rgba(10,10,10,0.35);
+  font-style: normal;
+  padding: 0;
+}
+@keyframes ticker {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+/* ── SECTIONS ── */
+section { padding: 8rem 5vw; }
+.section-inner { max-width: 1200px; margin: 0 auto; }
+
+.s-label {
+  font-size: 0.62rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 1rem;
+  display: flex; align-items: center; gap: 0.8rem;
+}
+.s-label::before {
+  content: '';
+  display: block;
+  width: 24px; height: 1px;
+  background: var(--gold);
+  opacity: 0.6;
+}
+.s-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2.2rem, 5vw, 4rem);
+  font-weight: 300;
+  line-height: 1.08;
+  color: var(--white);
+  letter-spacing: -0.01em;
+}
+.s-title em { font-style: italic; color: var(--gold); }
+.s-body {
+  font-size: 0.92rem;
+  color: var(--muted);
+  max-width: 520px;
+  line-height: 1.9;
+  margin-top: 1rem;
+}
+
+/* ── SERVICES ── */
+.services-section { background: var(--deep); }
+.services-header {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: end;
+  margin-bottom: 4rem;
+}
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: rgba(196,149,106,0.08);
+}
+.service-card {
+  background: var(--deep);
+  padding: 3rem 2.5rem;
+  position: relative;
+  overflow: hidden;
+  transition: background 0.4s;
+  cursor: default;
+}
+.service-card:hover { background: var(--charcoal); }
+.service-card::after {
+  content: '';
+  position: absolute; bottom: 0; left: 0;
+  width: 0; height: 1px;
+  background: var(--gold);
+  transition: width 0.5s cubic-bezier(0.25,0.46,0.45,0.94);
+}
+.service-card:hover::after { width: 100%; }
+.service-icon {
+  font-size: 2rem;
+  margin-bottom: 1.5rem;
+  display: block;
+  filter: grayscale(30%);
+  transition: transform 0.3s;
+}
+.service-card:hover .service-icon { transform: scale(1.1); }
+.service-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.5rem;
+  font-weight: 400;
+  color: var(--white);
+  margin-bottom: 0.7rem;
+  line-height: 1.2;
+}
+.service-desc {
+  font-size: 0.84rem;
+  color: var(--muted);
+  line-height: 1.8;
+}
+.service-items {
+  margin-top: 1.2rem;
+  display: flex; flex-wrap: wrap; gap: 0.4rem;
+}
+.service-item {
+  font-size: 0.62rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(196,149,106,0.7);
+  border: 1px solid rgba(196,149,106,0.15);
+  padding: 0.25rem 0.6rem;
+}
+
+/* ── ABOUT ── */
+.about-section { background: var(--black); }
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7rem;
+  align-items: center;
+}
+.about-visual {
+  position: relative;
+}
+.about-box-main {
+  background: var(--charcoal);
+  aspect-ratio: 3/4;
+  position: relative;
+  overflow: hidden;
+  display: flex; align-items: center; justify-content: center;
+}
+.about-box-kraса {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 8rem;
+  font-style: italic;
+  color: rgba(196,149,106,0.12);
+  pointer-events: none;
+  user-select: none;
+  letter-spacing: -0.02em;
+}
+.about-box-label {
+  position: absolute;
+  bottom: 1.5rem; left: 1.5rem;
+  background: var(--gold);
+  color: var(--black);
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  padding: 0.4rem 1rem;
+}
+.about-box-corner {
+  position: absolute;
+  top: -1rem; right: -1rem;
+  background: var(--black);
+  border: 1px solid rgba(196,149,106,0.2);
+  padding: 1.5rem;
+  text-align: center;
+}
+.about-box-corner-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2.5rem;
+  font-weight: 600;
+  color: var(--gold);
+  line-height: 1;
+}
+.about-box-corner-label {
+  font-size: 0.65rem;
+  color: var(--muted);
+  letter-spacing: 0.08em;
+  margin-top: 0.2rem;
+}
+.about-quote {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(1.4rem, 2.5vw, 1.9rem);
+  font-style: italic;
+  font-weight: 300;
+  color: var(--white);
+  line-height: 1.5;
+  border-left: 1px solid var(--gold);
+  padding-left: 1.8rem;
+  margin: 2rem 0;
+}
+.about-quote span { color: var(--gold); }
+.about-ua {
+  display: flex; align-items: center; gap: 0.8rem;
+  margin-top: 2rem;
+}
+.ua-flag {
+  display: flex; flex-direction: column;
+  width: 28px; overflow: hidden;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+.ua-blue { height: 8px; background: #005BBB; }
+.ua-yellow { height: 8px; background: #FFD500; }
+.about-ua-text {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.1rem;
+  font-style: italic;
+  color: var(--muted);
+}
+.about-ua-text span { color: var(--gold); font-style: normal; }
+
+/* ── TEAM / BOOKING ── */
+.booking-section {
+  background: var(--charcoal);
+  position: relative;
+  overflow: hidden;
+}
+.booking-section::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+  background: radial-gradient(ellipse 60% 80% at 80% 50%, rgba(196,149,106,0.06) 0%, transparent 60%);
+}
+.booking-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6rem;
+  align-items: center;
+  position: relative; z-index: 1;
+}
+.booking-card {
+  background: var(--black);
+  border: 1px solid rgba(196,149,106,0.12);
+  padding: 3rem;
+  position: relative;
+}
+.booking-card::before {
+  content: '';
+  position: absolute; top: 0; left: 0;
+  width: 50px; height: 2px;
+  background: var(--gold);
+}
+.booking-card-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.6rem;
+  font-weight: 400;
+  color: var(--white);
+  margin-bottom: 0.4rem;
+}
+.booking-tel {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2rem;
+  font-weight: 300;
+  color: var(--gold);
+  text-decoration: none;
+  letter-spacing: 0.02em;
+  display: block;
+  margin: 1rem 0;
+  transition: color 0.3s;
+}
+.booking-tel:hover { color: var(--gold-lt); }
+.booking-hours { margin-top: 1.5rem; }
+.booking-hours-title {
+  font-size: 0.62rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 0.8rem;
+}
+.booking-hour-row {
+  display: flex; justify-content: space-between;
+  font-size: 0.85rem;
+  color: var(--muted);
+  padding: 0.45rem 0;
+  border-bottom: 1px solid rgba(196,149,106,0.08);
+}
+.booking-hour-row .day { color: var(--cream); font-weight: 400; }
+.booking-socials {
+  margin-top: 2rem;
+  display: flex; gap: 1rem;
+}
+.social-btn {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  padding: 0.6rem 1.2rem;
+  border: 1px solid rgba(196,149,106,0.2);
+  color: var(--muted);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-decoration: none;
+  transition: border-color 0.3s, color 0.3s, background 0.3s;
+}
+.social-btn:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+  background: rgba(196,149,106,0.06);
+}
+
+/* ── GALLERY GRID ── */
+.gallery-section { background: var(--black); padding: 8rem 5vw; }
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: repeat(2, 200px);
+  gap: 3px;
+  margin-top: 3.5rem;
+}
+.gallery-item {
+  background: var(--charcoal);
+  overflow: hidden;
+  position: relative;
+  display: flex; align-items: center; justify-content: center;
+  transition: transform 0.5s cubic-bezier(0.25,0.46,0.45,0.94);
+}
+.gallery-item:hover { transform: scale(0.98); }
+.gallery-item.wide { grid-column: span 2; }
+.gallery-item.tall { grid-row: span 2; }
+.gallery-placeholder {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 3.5rem;
+  font-style: italic;
+  color: rgba(196,149,106,0.12);
+}
+.gallery-item::after {
+  content: attr(data-label);
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  background: linear-gradient(to top, rgba(10,10,10,0.85), transparent);
+  padding: 1.5rem 1rem 0.8rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(196,149,106,0.8);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.gallery-item:hover::after { opacity: 1; }
+
+/* ── PREISE ── */
+.preise-section { background: var(--deep); }
+.preise-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: rgba(196,149,106,0.08);
+  margin-top: 3.5rem;
+}
+.preis-block {
+  background: var(--deep);
+  padding: 2.5rem 2rem;
+  transition: background 0.3s;
+}
+.preis-block:hover { background: var(--charcoal); }
+.preis-block-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.3rem;
+  color: var(--white);
+  margin-bottom: 1.2rem;
+  padding-bottom: 0.8rem;
+  border-bottom: 1px solid rgba(196,149,106,0.12);
+}
+.preis-row {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid rgba(250,247,244,0.04);
+}
+.preis-row:last-child { border-bottom: none; }
+.preis-row-name { font-size: 0.82rem; color: var(--muted); }
+.preis-row-val {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.05rem;
+  color: var(--gold);
+}
+
+/* ── CTA FINAL ── */
+.cta-section {
+  background: var(--black);
+  text-align: center;
+  padding: 8rem 5vw;
+  position: relative;
+  overflow: hidden;
+}
+.cta-bg {
+  position: absolute; top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(8rem, 22vw, 18rem);
+  font-style: italic;
+  color: rgba(196,149,106,0.025);
+  pointer-events: none;
+  white-space: nowrap;
+  letter-spacing: -0.03em;
+}
+.cta-inner { position: relative; z-index: 1; max-width: 680px; margin: 0 auto; }
+.cta-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2.5rem, 6vw, 5rem);
+  font-weight: 300;
+  color: var(--white);
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+  margin-bottom: 1.2rem;
+}
+.cta-title em { font-style: italic; color: var(--gold); }
+.cta-sub {
+  font-size: 0.92rem;
+  color: var(--muted);
+  margin-bottom: 3rem;
+  line-height: 1.85;
+}
+.cta-ornament {
+  display: flex; align-items: center; justify-content: center; gap: 1.2rem;
+  margin-bottom: 3rem; opacity: 0.5;
+}
+.cta-ornament-line { width: 80px; height: 1px; background: linear-gradient(to right, transparent, var(--gold)); }
+.cta-ornament-line.r { background: linear-gradient(to left, transparent, var(--gold)); }
+.cta-ornament-diamond {
+  width: 7px; height: 7px;
+  border: 1px solid var(--gold);
+  transform: rotate(45deg);
+}
+
+/* ── FOOTER ── */
+footer {
+  background: var(--deep);
+  border-top: 1px solid rgba(196,149,106,0.1);
+  padding: 4rem 5vw 2rem;
+}
+.footer-inner {
+  max-width: 1200px; margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr;
+  gap: 4rem;
+  margin-bottom: 3rem;
+}
+.footer-brand {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2rem;
+  font-weight: 400;
+  color: var(--gold);
+  letter-spacing: 0.06em;
+  margin-bottom: 0.5rem;
+}
+.footer-tagline {
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 1rem;
+}
+.footer-desc {
+  font-size: 0.82rem;
+  color: var(--muted);
+  line-height: 1.85;
+}
+.footer-col-title {
+  font-size: 0.6rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 1.2rem;
+}
+.footer-links-list { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+.footer-links-list a {
+  font-size: 0.84rem;
+  color: var(--muted);
+  text-decoration: none;
+  transition: color 0.3s;
+}
+.footer-links-list a:hover { color: var(--cream); }
+.footer-contact-info {
+  font-size: 0.84rem;
+  color: var(--muted);
+  line-height: 1.9;
+}
+.footer-contact-info a { color: var(--muted); text-decoration: none; transition: color 0.3s; }
+.footer-contact-info a:hover { color: var(--gold); }
+.footer-bottom {
+  max-width: 1200px; margin: 0 auto;
+  display: flex; justify-content: space-between; align-items: center;
+  border-top: 1px solid rgba(196,149,106,0.08);
+  padding-top: 1.5rem;
+  font-size: 0.7rem;
+  color: rgba(138,128,118,0.5);
+  flex-wrap: wrap; gap: 1rem;
+}
+.footer-legal { display: flex; gap: 1.5rem; }
+.footer-legal a { color: rgba(138,128,118,0.5); text-decoration: none; transition: color 0.3s; }
+.footer-legal a:hover { color: var(--muted); }
+
+/* ── REVEAL ── */
+.reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+.reveal.visible { opacity: 1; transform: none; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 960px) {
+  nav { padding: 1.2rem 5vw; }
+  .nav-links { display: none; }
+  .nav-links.open {
+    display: flex; flex-direction: column;
+    position: absolute; top: 100%; left: 0; right: 0;
+    background: rgba(10,10,10,0.98);
+    padding: 1.5rem 5vw; gap: 1.5rem;
+    border-bottom: 1px solid rgba(196,149,106,0.12);
+  }
+  .nav-hamburger { display: flex; }
+  section { padding: 5rem 5vw; }
+  .hero { padding: 7rem 5vw 4rem; }
+  .hero-scissors, .hero-pills { display: none; }
+  .services-header, .about-grid, .booking-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+  .services-grid, .preise-grid { grid-template-columns: 1fr; }
+  .gallery-grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+  .gallery-item.wide, .gallery-item.tall { grid-column: span 1; grid-row: span 1; }
+  .footer-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+  .footer-bottom { flex-direction: column; text-align: center; }
+}
+@media (max-width: 600px) {
+  .hero-title { font-size: 3.5rem; }
+  .gallery-grid { grid-template-columns: 1fr; }
+  .hero-actions { flex-direction: column; }
+  .cta-section .cta-actions { flex-direction: column; align-items: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+</style>
+</head>
+<body>
+
+<div class="cursor-glow" id="cursorGlow"></div>
+
+<!-- NAV -->
+<nav id="mainNav">
+  <a href="#" class="nav-logo">
+    <span class="nav-logo-bb">BB</span>
+    <span class="nav-logo-sub">Beauty Salon · Linz</span>
+  </a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#leistungen">Leistungen</a></li>
+    <li><a href="#salon">Über uns</a></li>
+    <li><a href="#galerie">Galerie</a></li>
+    <li><a href="#preise">Preise</a></li>
+    <li><a href="#termin" class="nav-book">Termin buchen</a></li>
+  </ul>
+  <div class="nav-hamburger" id="hamburger">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-kraса">Краса</div>
+  <div class="hero-grain"></div>
+  <div class="hero-lines">
+    <div class="hero-line" style="left:20%; animation-delay:0s;"></div>
+    <div class="hero-line" style="left:40%; animation-delay:1.5s;"></div>
+    <div class="hero-line" style="left:65%; animation-delay:0.8s;"></div>
+    <div class="hero-line" style="left:85%; animation-delay:2.2s;"></div>
+  </div>
+
+  <div class="hero-content">
+    <div class="hero-eyebrow">
+      <div class="hero-eyebrow-line"></div>
+      <span>Beauty Salon · Linz, Österreich</span>
+    </div>
+    <h1 class="hero-title">
+      Deine<br>
+      <em>Schönheit.</em>
+    </h1>
+    <p class="hero-desc">Professionelle Stylisten, trendige Techniken und exklusive Behandlungen — für Haare, Nägel und Make-up, die wirklich begeistern.</p>
+    <div class="hero-actions">
+      <a href="tel:+436776197136" class="btn-gold">
+        Jetzt Termin buchen
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M1 8H15M8 1L15 8L8 15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <a href="#leistungen" class="btn-outline-gold">Leistungen entdecken</a>
+    </div>
+  </div>
+
+  <!-- Scissors SVG -->
+  <div class="hero-scissors">
+    <svg viewBox="0 0 180 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Handle 1 -->
+      <ellipse cx="40" cy="195" rx="22" ry="14" stroke="#C4956A" stroke-width="1.5" fill="none" opacity="0.7"/>
+      <ellipse cx="40" cy="195" rx="14" ry="8" stroke="#C4956A" stroke-width="0.5" fill="none" opacity="0.4"/>
+      <!-- Handle 2 -->
+      <ellipse cx="140" cy="195" rx="22" ry="14" stroke="#C4956A" stroke-width="1.5" fill="none" opacity="0.7"/>
+      <ellipse cx="140" cy="195" rx="14" ry="8" stroke="#C4956A" stroke-width="0.5" fill="none" opacity="0.4"/>
+      <!-- Blade 1 -->
+      <path d="M40 181 L85 90" stroke="#C4956A" stroke-width="2" stroke-linecap="round" opacity="0.9"/>
+      <path d="M40 181 L88 88" stroke="rgba(196,149,106,0.3)" stroke-width="4" stroke-linecap="round"/>
+      <!-- Blade 2 -->
+      <path d="M140 181 L95 90" stroke="#C4956A" stroke-width="2" stroke-linecap="round" opacity="0.9"/>
+      <path d="M140 181 L92 88" stroke="rgba(196,149,106,0.3)" stroke-width="4" stroke-linecap="round"/>
+      <!-- Pivot -->
+      <circle cx="90" cy="130" r="5" fill="#C4956A" opacity="0.8"/>
+      <circle cx="90" cy="130" r="2.5" fill="#0A0A0A"/>
+      <!-- Tips glow -->
+      <circle cx="88" cy="78" r="8" fill="rgba(196,149,106,0.15)"/>
+      <circle cx="92" cy="78" r="8" fill="rgba(196,149,106,0.15)"/>
+      <!-- Sparkles -->
+      <path d="M60 60 L62 55 L64 60 L62 65Z" fill="#C4956A" opacity="0.5"/>
+      <path d="M120 50 L122 45 L124 50 L122 55Z" fill="#C4956A" opacity="0.4"/>
+      <path d="M150 80 L151 77 L152 80 L151 83Z" fill="#C4956A" opacity="0.3"/>
+      <circle cx="30" cy="100" r="2" fill="#C4956A" opacity="0.3"/>
+      <circle cx="160" cy="110" r="1.5" fill="#C4956A" opacity="0.2"/>
+    </svg>
+  </div>
+
+  <!-- Floating pills -->
+  <div class="hero-pills">
+    <div class="hero-pill"><div class="hero-pill-dot"></div>Haarschnitt & Styling</div>
+    <div class="hero-pill"><div class="hero-pill-dot"></div>Coloration & Balayage</div>
+    <div class="hero-pill"><div class="hero-pill-dot"></div>Nägel & Maniküre</div>
+    <div class="hero-pill"><div class="hero-pill-dot"></div>Make-up & Augenbrauen</div>
+  </div>
+
+  <div class="hero-scroll">
+    <div class="hero-scroll-line"></div>
+    <span>Scrollen</span>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track">
+    <span>Haare</span><span class="sep">✦</span>
+    <span>Nägel</span><span class="sep">✦</span>
+    <span>Make-up</span><span class="sep">✦</span>
+    <span>Краса</span><span class="sep">✦</span>
+    <span>Balayage</span><span class="sep">✦</span>
+    <span>Augenbrauen</span><span class="sep">✦</span>
+    <span>Красота</span><span class="sep">✦</span>
+    <span>Styling</span><span class="sep">✦</span>
+    <span>Coloration</span><span class="sep">✦</span>
+    <span>Schönheit</span><span class="sep">✦</span>
+    <span>Haare</span><span class="sep">✦</span>
+    <span>Nägel</span><span class="sep">✦</span>
+    <span>Make-up</span><span class="sep">✦</span>
+    <span>Краса</span><span class="sep">✦</span>
+    <span>Balayage</span><span class="sep">✦</span>
+    <span>Augenbrauen</span><span class="sep">✦</span>
+    <span>Красота</span><span class="sep">✦</span>
+    <span>Styling</span><span class="sep">✦</span>
+    <span>Coloration</span><span class="sep">✦</span>
+    <span>Schönheit</span><span class="sep">✦</span>
+  </div>
+</div>
+
+<!-- LEISTUNGEN -->
+<section id="leistungen" class="services-section">
+  <div class="section-inner">
+    <div class="services-header">
+      <div class="reveal">
+        <p class="s-label">Was wir für Sie tun</p>
+        <h2 class="s-title">Exklusive<br><em>Behandlungen</em></h2>
+      </div>
+      <div class="reveal" style="transition-delay:0.1s;">
+        <p class="s-body">Trendige Techniken, hochwertige Produkte und erfahrene Stylisten — für ein Ergebnis, das Sie begeistert und lange hält.</p>
+      </div>
+    </div>
+    <div class="services-grid">
+      <div class="service-card reveal">
+        <span class="service-icon">✂️</span>
+        <div class="service-name">Haarschnitt & Styling</div>
+        <div class="service-desc">Präzise Schnitte, die zu Ihrem Gesicht, Ihrem Stil und Ihrer Persönlichkeit passen — von klassisch bis trendig.</div>
+        <div class="service-items">
+          <span class="service-item">Damenschnitt</span>
+          <span class="service-item">Herrenschnitt</span>
+          <span class="service-item">Blow-dry</span>
+        </div>
+      </div>
+      <div class="service-card reveal" style="transition-delay:0.08s;">
+        <span class="service-icon">🎨</span>
+        <div class="service-name">Colorationen & Balayage</div>
+        <div class="service-desc">Volle Farbe, Highlights, Ombre oder Balayage — mit modernsten Techniken für natürliches oder mutiges Ergebnis.</div>
+        <div class="service-items">
+          <span class="service-item">Balayage</span>
+          <span class="service-item">Highlights</span>
+          <span class="service-item">Vollfarbe</span>
+        </div>
+      </div>
+      <div class="service-card reveal" style="transition-delay:0.16s;">
+        <span class="service-icon">💅</span>
+        <div class="service-name">Nägel & Maniküre</div>
+        <div class="service-desc">Gel, Shellac, Acryl oder klassisch — makellose Nägel für jeden Anlass, jede Saison, jeden Stil.</div>
+        <div class="service-items">
+          <span class="service-item">Gelnägel</span>
+          <span class="service-item">Shellac</span>
+          <span class="service-item">Nageldesign</span>
+        </div>
+      </div>
+      <div class="service-card reveal">
+        <span class="service-icon">💄</span>
+        <div class="service-name">Make-up</div>
+        <div class="service-desc">Tages-Make-up, Abend-Look oder Wedding Make-up — professionell aufgetragen für Ihren besonderen Moment.</div>
+        <div class="service-items">
+          <span class="service-item">Braut-Make-up</span>
+          <span class="service-item">Abend-Look</span>
+          <span class="service-item">Shooting</span>
+        </div>
+      </div>
+      <div class="service-card reveal" style="transition-delay:0.08s;">
+        <span class="service-icon">👁️</span>
+        <div class="service-name">Augenbrauen & Wimpern</div>
+        <div class="service-desc">Microblading, Zupfen, Färben — perfekt geformte Brauen und volle Wimpern als Rahmung Ihres Blickes.</div>
+        <div class="service-items">
+          <span class="service-item">Microblading</span>
+          <span class="service-item">Laminierung</span>
+          <span class="service-item">Wimpernlifting</span>
+        </div>
+      </div>
+      <div class="service-card reveal" style="transition-delay:0.16s;">
+        <span class="service-icon">✨</span>
+        <div class="service-name">Haarverlängerung</div>
+        <div class="service-desc">Natürliche Extensions für mehr Länge und Volumen — professionell angebracht, schonend für Ihr eigenes Haar.</div>
+        <div class="service-items">
+          <span class="service-item">Extensions</span>
+          <span class="service-item">Keratin</span>
+          <span class="service-item">Tape-In</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ÜBER UNS -->
+<section id="salon" class="about-section">
+  <div class="section-inner">
+    <div class="about-grid">
+      <div class="about-visual reveal">
+        <div class="about-box-main">
+          <div class="about-box-kraса">Краса</div>
+          <div class="about-box-label">Beauty Salon Linz</div>
+        </div>
+        <div class="about-box-corner">
+          <div class="about-box-corner-num">4.6K</div>
+          <div class="about-box-corner-label">Instagram Follower</div>
+        </div>
+      </div>
+      <div class="reveal" style="transition-delay:0.15s;">
+        <p class="s-label">Über BB Beauty</p>
+        <h2 class="s-title">Professionell.<br><em>Leidenschaftlich.</em></h2>
+        <div class="about-quote">
+          "Jede Frau verdient es, sich in ihrer Schönheit zu fühlen — <span>das ist unsere Mission.</span>"
+        </div>
+        <p class="s-body">Unser Team aus erfahrenen Stylisten und Beauty-Expertinnen steht für höchste Qualität, individuelle Beratung und Ergebnisse, die begeistern. Wir arbeiten mit exklusiven Produkten und den neuesten Techniken.</p>
+        <div class="about-ua">
+          <div class="ua-flag">
+            <div class="ua-blue"></div>
+            <div class="ua-yellow"></div>
+          </div>
+          <div class="about-ua-text">
+            З любов'ю до краси — <span>Mit Liebe zur Schönheit</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALERIE -->
+<section id="galerie" class="gallery-section">
+  <div class="section-inner">
+    <div class="reveal">
+      <p class="s-label">Unsere Arbeiten</p>
+      <h2 class="s-title">Ergebnisse, die<br><em>für sich sprechen</em></h2>
+    </div>
+  </div>
+  <div class="gallery-grid" style="max-width:1400px; margin: 3.5rem auto 0; padding: 0 5vw;">
+    <div class="gallery-item wide" data-label="Balayage & Coloration" style="height:200px;">
+      <div class="gallery-placeholder">✦</div>
+    </div>
+    <div class="gallery-item" data-label="Nägel Design" style="height:200px;">
+      <div class="gallery-placeholder">💅</div>
+    </div>
+    <div class="gallery-item" data-label="Make-up" style="height:200px;">
+      <div class="gallery-placeholder">💄</div>
+    </div>
+    <div class="gallery-item" data-label="Haarschnitt" style="height:200px;">
+      <div class="gallery-placeholder">✂️</div>
+    </div>
+    <div class="gallery-item wide" data-label="Augenbrauen" style="height:200px;">
+      <div class="gallery-placeholder">👁️</div>
+    </div>
+    <div class="gallery-item" data-label="Haarverlängerung" style="height:200px;">
+      <div class="gallery-placeholder">✨</div>
+    </div>
+  </div>
+  <div style="text-align:center; margin-top:2.5rem;">
+    <a href="https://www.instagram.com/bb_linz" target="_blank" class="btn-outline-gold" style="display:inline-flex; align-items:center; gap:0.6rem;">
+      <span>Mehr auf Instagram</span>
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M1 7H13M7 1L13 7L7 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+  </div>
+</section>
+
+<!-- PREISE -->
+<section id="preise" class="preise-section">
+  <div class="section-inner">
+    <div class="reveal">
+      <p class="s-label">Preisübersicht</p>
+      <h2 class="s-title">Transparent &<br><em>fair berechnet</em></h2>
+      <p class="s-body" style="margin-bottom:0;">Alle Preise sind Startpreise — das genaue Angebot besprechen wir individuell beim Termin.</p>
+    </div>
+    <div class="preise-grid reveal">
+      <div class="preis-block">
+        <div class="preis-block-name">✂️ Haare</div>
+        <div class="preis-row"><span class="preis-row-name">Damenschnitt</span><span class="preis-row-val">ab € 25</span></div>
+        <div class="preis-row"><span class="preis-row-name">Herrenschnitt</span><span class="preis-row-val">ab € 18</span></div>
+        <div class="preis-row"><span class="preis-row-name">Föhnen & Styling</span><span class="preis-row-val">ab € 20</span></div>
+        <div class="preis-row"><span class="preis-row-name">Balayage</span><span class="preis-row-val">ab € 80</span></div>
+        <div class="preis-row"><span class="preis-row-name">Vollcoloration</span><span class="preis-row-val">ab € 55</span></div>
+        <div class="preis-row"><span class="preis-row-name">Highlights/Strähnchen</span><span class="preis-row-val">ab € 45</span></div>
+      </div>
+      <div class="preis-block">
+        <div class="preis-block-name">💅 Nägel</div>
+        <div class="preis-row"><span class="preis-row-name">Gelnägel (neu)</span><span class="preis-row-val">ab € 45</span></div>
+        <div class="preis-row"><span class="preis-row-name">Gelnägel (Auffüllen)</span><span class="preis-row-val">ab € 35</span></div>
+        <div class="preis-row"><span class="preis-row-name">Shellac</span><span class="preis-row-val">ab € 30</span></div>
+        <div class="preis-row"><span class="preis-row-name">Nageldesign</span><span class="preis-row-val">ab € 5</span></div>
+        <div class="preis-row"><span class="preis-row-name">Klassische Maniküre</span><span class="preis-row-val">ab € 20</span></div>
+        <div class="preis-row"><span class="preis-row-name">Pediküre</span><span class="preis-row-val">ab € 30</span></div>
+      </div>
+      <div class="preis-block">
+        <div class="preis-block-name">💄 Beauty</div>
+        <div class="preis-row"><span class="preis-row-name">Tages-Make-up</span><span class="preis-row-val">ab € 40</span></div>
+        <div class="preis-row"><span class="preis-row-name">Braut-Make-up</span><span class="preis-row-val">ab € 100</span></div>
+        <div class="preis-row"><span class="preis-row-name">Augenbrauen formen</span><span class="preis-row-val">ab € 15</span></div>
+        <div class="preis-row"><span class="preis-row-name">Augenbrauen färben</span><span class="preis-row-val">ab € 12</span></div>
+        <div class="preis-row"><span class="preis-row-name">Wimpernlifting</span><span class="preis-row-val">ab € 55</span></div>
+        <div class="preis-row"><span class="preis-row-name">Haarverlängerung</span><span class="preis-row-val">auf Anfrage</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section id="termin" class="booking-section">
+  <div class="section-inner">
+    <div class="booking-grid">
+      <div class="reveal">
+        <p class="s-label">Termin buchen</p>
+        <h2 class="s-title">Bereit für Ihren<br><em>neuen Look?</em></h2>
+        <p class="s-body" style="margin-top:1rem;">Rufen Sie uns an oder schreiben Sie uns auf WhatsApp — wir finden den passenden Termin für Sie.</p>
+        <div class="booking-socials" style="margin-top:2rem;">
+          <a href="https://www.instagram.com/bb_linz" target="_blank" class="social-btn">📸 Instagram</a>
+          <a href="https://wa.me/436776197136" target="_blank" class="social-btn">💬 WhatsApp</a>
+        </div>
+      </div>
+      <div class="booking-card reveal" style="transition-delay:0.15s;">
+        <div class="booking-card-title">Kontakt & Öffnungszeiten</div>
+        <a href="tel:+436776197136" class="booking-tel">+43 677 61971365</a>
+        <div class="booking-hours">
+          <div class="booking-hours-title">Öffnungszeiten</div>
+          <div class="booking-hour-row"><span class="day">Montag – Freitag</span><span>09:00 – 19:00</span></div>
+          <div class="booking-hour-row"><span class="day">Samstag</span><span>09:00 – 17:00</span></div>
+          <div class="booking-hour-row"><span class="day">Sonntag</span><span>Geschlossen</span></div>
+        </div>
+        <div style="margin-top:1.5rem; padding:1rem; background:rgba(196,149,106,0.06); border-left:2px solid var(--gold);">
+          <p style="font-size:0.8rem; color:var(--muted); font-style:italic; line-height:1.7;">Termine auch außerhalb der regulären Zeiten auf Anfrage möglich.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="cta-bg">BB</div>
+  <div class="cta-inner reveal">
+    <div class="cta-ornament">
+      <div class="cta-ornament-line"></div>
+      <div class="cta-ornament-diamond"></div>
+      <div class="cta-ornament-line r"></div>
+    </div>
+    <h2 class="cta-title">Dein nächster<br><em>Termin wartet.</em></h2>
+    <p class="cta-sub">Professionelle Stylisten, trendige Techniken, exklusive Behandlungen — wir freuen uns auf Sie.</p>
+    <div style="display:flex; gap:1.2rem; justify-content:center; flex-wrap:wrap;">
+      <a href="tel:+436776197136" class="btn-gold">Jetzt anrufen</a>
+      <a href="https://wa.me/436776197136" target="_blank" class="btn-outline-gold">WhatsApp schreiben</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="footer-brand">BB Beauty</div>
+      <div class="footer-tagline">Haare · Nägel · Make-up · Linz</div>
+      <p class="footer-desc">Professioneller Beauty Salon in Linz. Trendige Techniken, exklusive Behandlungen und erfahrene Stylisten für Ihren perfekten Look.</p>
+    </div>
+    <div>
+      <div class="footer-col-title">Navigation</div>
+      <ul class="footer-links-list">
+        <li><a href="#leistungen">Leistungen</a></li>
+        <li><a href="#salon">Über uns</a></li>
+        <li><a href="#galerie">Galerie</a></li>
+        <li><a href="#preise">Preise</a></li>
+        <li><a href="#termin">Termin buchen</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Kontakt</div>
+      <div class="footer-contact-info">
+        <a href="tel:+436776197136">+43 677 61971365</a><br><br>
+        <a href="https://www.instagram.com/bb_linz" target="_blank">@bb_linz auf Instagram</a><br><br>
+        Linz, Österreich<br><br>
+        Mo – Fr: 09:00 – 19:00<br>
+        Sa: 09:00 – 17:00
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 BB Beauty Salon Linz</span>
+    <div class="footer-legal">
+      <a href="#">Impressum</a>
+      <a href="#">Datenschutz</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Cursor glow
+  const glow = document.getElementById('cursorGlow');
+  document.addEventListener('mousemove', e => {
+    glow.style.left = e.clientX + 'px';
+    glow.style.top = e.clientY + 'px';
+  });
+
+  // Nav
+  const nav = document.getElementById('mainNav');
+  window.addEventListener('scroll', () => nav.classList.toggle('scrolled', window.scrollY > 60));
+
+  // Hamburger
+  const hamburger = document.getElementById('hamburger');
+  const navLinks = document.getElementById('navLinks');
+  hamburger.addEventListener('click', () => navLinks.classList.toggle('open'));
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+
+  // Reveal
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
